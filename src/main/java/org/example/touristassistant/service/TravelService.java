@@ -20,6 +20,9 @@ public class TravelService {
     // Cache med alle landenes navne
     private List<String> countryNamesCache;
 
+    private String chatHistory;
+
+
     public TravelService(RestCountriesClient countriesClient, WeatherClient weatherClient, GroqClient groqClient) {
         this.countriesClient = countriesClient;
         this.weatherClient = weatherClient;
@@ -33,7 +36,11 @@ public class TravelService {
     }
 
     public String handleTravelQuery(String userMessage) {
-        String prompt = "You are a research assistant and need to help the user with tourist and travel information, keep the answers short and intelligent.\n";
+        String prompt = "You are a research assistant and need to help the user with tourist and travel information, " +
+                "keep the answers short and intelligent." +
+                "Do not send chat history directly in Chat, but only use for replying requests. Only reply on tourist or travel relevant request. " +
+                "You may include external links only if it really adds value to the user. Do not add links every time. If including a link, make sure it is a full URL starting with http:// or https://.";
+
 
         // 1. Udtræk landet fra brugerbesked vha. cache
         String countryName = detectCountry(userMessage);
@@ -55,10 +62,15 @@ public class TravelService {
             prompt += "User question: " + userMessage + "\n";
         }
 
-        System.out.println(prompt);
-        String reply = groqClient.askGroq(prompt);
+
+        String reply = groqClient.askGroq("Chat history: " + chatHistory+ ". \nAnswer this prompt: " + prompt);
+        chatHistory += prompt + reply;
+        System.out.println(chatHistory);
         return reply;
+
     }
+
+
 
 //    public String handleTravelQuery(String userMessage) {
 //        // 1. Udtræk landet fra brugerbesked vha. cache

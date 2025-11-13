@@ -1,0 +1,145 @@
+/* Body og generel styling */
+body {
+    margin: 80px;
+    padding: 0;
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background-color: #ffffff;
+    color: #444;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    line-height: 1.5;
+}
+
+
+/* Chat historik container */
+#chatHistory {
+    margin-top: 80px;
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #f7f7f8;
+    margin-bottom: 90px; /* tilføjet luft under chatten, så inputfeltet ikke overlapper */
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Bruger beskeder */
+.user-message {
+    align-self: flex-end;
+    background-color: #10a37f;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 18px;
+    max-width: 70%;
+    word-wrap: break-word;
+    font-size: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* AI beskeder */
+.ai-message {
+    align-self: flex-start;
+    background-color: #e5e5ea;
+    color: #000;
+    padding: 10px 16px;
+    border-radius: 18px;
+    max-width: 70%;
+    word-wrap: break-word;
+    font-size: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+/* Formular */
+#formChat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Fjern baggrund og kant */
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+
+    /* Fast i bunden, centreret */
+    position: fixed;
+    bottom: 20px;               /* lidt luft fra bundkanten */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 700px;
+    z-index: 1000;
+
+    padding: 0 20px;            /* lidt vandret luft så input ikke rører skærmkanten */
+}
+
+/* Inputfelt */
+#inpChat {
+    flex: 1;
+    padding: 12px 18px;
+    border-radius: 24px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    background-color: #fff;     /* hvid “bobble” som i ChatGPT */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+#inpChat:focus {
+    border-color: #10a37f;
+    box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.2);
+}
+
+/* Send-knap */
+.btn1 {
+    width: 42px;
+    height: 42px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 50%;
+    background-color: #10a37f;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn1::after {
+    content: '➤';
+    color: white;
+    font-size: 18px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.btn1:hover {
+    background-color: #0e8c6a;
+    transform: translateY(-1px);
+}
+
+/* Scrollbar styling */
+#chatHistory::-webkit-scrollbar {
+    width: 8px;
+}
+
+#chatHistory::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 4px;
+}
+
+#chatHistory::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.api-info {
+    font-style: italic;      /* gør teksten kursiv */
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; /* samme font som resten af siden */
+    color: #333;             /* kan ændres til ønsket farve */
+    font-size: 16px;         /* passer til brødtekst */
+    line-height: 1.5;        /* behagelig linjeafstand */
+}
