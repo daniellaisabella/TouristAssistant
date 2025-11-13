@@ -1,0 +1,50 @@
+/* Logo som link, men med normal tekst-styling */
+.logo a {
+    text-decoration: none;       /* fjern understregning */
+    color: #333;                 /* samme farve som nav-links */
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.logo a:hover {
+    color: #00b37f;              /* grønlig hover */
+}
+
+/* Navigation */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #00bcd4;
+}
+
+/* Topbar-styling */
+.topbar {
+    background-color: #fff;
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+}
+
+/* Ekstra styling til indhold */
+main {
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
